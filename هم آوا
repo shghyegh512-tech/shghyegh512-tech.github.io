@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هم‌آوا | مشاعره، مجموعهٔ اشعار و کلکسیون شخصی</title>
+  <style>
+    :root {
+      --bg: #F7F1E3;
+      --surface: #FDF9F0;
+      --surface-alt: #EFE5D0;
+      --primary: #1B3B6F;
+      --primary-soft: #D7E2F4;
+      --accent: #14919B;
+      --accent-soft: #CDEEEF;
+      --pomegranate: #B23A48;
+      --pomegranate-soft: #F9DEDC;
+      --text: #0F1E36;
+      --muted: #4A5A72;
+      --border: #CBB07A;
+      --shadow: 0 6px 20px rgba(27, 59, 111, 0.08);
+      --font-scale: 1;
+    }
+
+    body.dark {
+      --bg: #0D1726;
+      --surface: #152338;
+      --surface-alt: #1E304B;
+      --primary: #8BB4F7;
+      --primary-soft: #213C66;
+      --accent: #5CD6DF;
+      --accent-soft: #134B52;
+      --pomegranate: #FF8E99;
+      --pomegranate-soft: #5A1E28;
+      --text: #F4ECDC;
+      --muted: #C2B9A5;
+      --border: rgba(203, 176, 122, 0.45);
+      --shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+    }
+
+    body.font-small { --font-scale: 0.9; }
+    body.font-medium { --font-scale: 1; }
+    body.font-large { --font-scale: 1.15; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.75;
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(20, 145, 155, 0.07) 2px, transparent 2px),
+        radial-gradient(circle at 60px 60px, rgba(203, 176, 122, 0.10) 2px, transparent 2px);
+      background-size: 80px 80px;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 90px;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1B3B6F, #14919B);
+      color: #FDF9F0;
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: calc(1.18rem * var(--font-scale));
+      color: var(--primary);
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.78em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 8px;
+      z-index: 30;
+      box-shadow: 0 -4px 18px rgba(0,0,0,0.08);
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 11px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84em;
+      font-weight: 600;
+      transition: 0.18s;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #1B3B6F 0%, #154A7A 65%, #14919B 100%);
+      color: #FDF9F0;
+      border: 1px solid rgba(203, 176, 122, 0.6);
+    }
+
+    .hero-card p { color: rgba(253, 249, 240, 0.9); margin: 6px 0 14px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.3em;
+      color: var(--primary);
+    }
+
+    .menu-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: transform 0.12s, border-color 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .menu-tile:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .menu-tile strong { color: var(--primary); font-size: 1.03em; }
+    .menu-tile span { color: var(--muted); font-size: 0.85em; }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 15px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.92em;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+
+    .btn-primary { background: var(--primary); color: #FDF9F0; }
+    body.dark .btn-primary { color: #0D1726; }
+    .btn-accent { background: var(--accent); color: #FDF9F0; }
+    body.dark .btn-accent { color: #0D1726; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-danger {
+      background: var(--pomegranate-soft);
+      color: var(--pomegranate);
+      border: 1px solid var(--pomegranate);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 0.83em; border-radius: 10px; }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.9em;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96em;
+      outline: none;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(20, 145, 155, 0.18);
+    }
+
+    .poem-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(253, 249, 240, 0.93), rgba(253, 249, 240, 0.97)),
+        repeating-linear-gradient(45deg, rgba(20, 145, 155, 0.05) 0 12px, rgba(203, 176, 122, 0.05) 12px 24px);
+    }
+
+    body.dark .poem-card {
+      background:
+        linear-gradient(180deg, rgba(21, 35, 56, 0.94), rgba(21, 35, 56, 0.98)),
+        repeating-linear-gradient(45deg, rgba(92, 214, 223, 0.05) 0 12px, rgba(203, 176, 122, 0.04) 12px 24px);
+    }
+
+    .poem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .poet-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.86em;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .verse-lines {
+      font-family: Georgia, "B Nazanin", "Vazirmatn", serif;
+      font-size: calc(1.13em * var(--font-scale));
+      padding: 6px 4px;
+    }
+
+    .hemistich-1 { text-align: right; margin: 0 0 4px; }
+    .hemistich-2 { text-align: left; margin: 0; }
+
+    .eslimi-divider {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 8px;
+      color: var(--accent);
+      font-size: 0.82em;
+    }
+    .eslimi-divider::before,
+    .eslimi-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      opacity: 0.65;
+    }
+
+    .poem-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.82em;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 8px 0;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82em;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #FDF9F0;
+      border-color: var(--accent);
+    }
+    body.dark .chip.active { color: #0D1726; }
+
+    .notice {
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.9em;
+    }
+    .notice-info { background: var(--accent-soft); border: 1px solid var(--accent); }
+    .notice-warn { background: var(--pomegranate-soft); border: 1px solid var(--pomegranate); color: var(--pomegranate); }
+
+    .letter-pill {
+      display: inline-block;
+      background: var(--accent);
+      color: #FDF9F0;
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05em;
+    }
+    body.dark .letter-pill { color: #0D1726; }
+
+    .turn-log-item {
+      border-right: 4px solid var(--primary);
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+    }
+    .turn-log-item.user { border-right-color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: #FDF9F0;
+      padding: 10px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 60;
+      font-size: 0.9em;
+      max-width: 90%;
+      text-align: center;
+    }
+    body.dark .toast { color: #0D1726; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 560px) {
+      .hemistich-2 { text-align: right; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .nav-btn { padding: 7px 7px; font-size: 0.78em; }
+    }
+  </style>
+</head>
+<body class="font-medium">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">هـ</div>
+        <div>
+          <h1>هم‌آوا</h1>
+          <small id="storage-status-note">کلکسیون و مشاعرهٔ آفلاین شعر فارسی</small>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" id="btn-share-app" type="button">اشتراک‌گذاری اپ</button>
+        <button class="btn btn-outline btn-sm" id="btn-toggle-theme" type="button">حالت تاریک</button>
+        <button class="btn btn-outline btn-sm" id="btn-go-settings" type="button">تنظیمات و راهنما</button>
+      </div>
+    </header>
+
+    <main id="app-content"></main>
+  </div>
+
+  <div id="toast-banner" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <nav class="bottom-nav" aria-label="ناوبری اصلی">
+    <button class="nav-btn active" data-route="home" type="button">خانه</button>
+    <button class="nav-btn" data-route="game" type="button">مشاعره</button>
+    <button class="nav-btn" data-route="poets" type="button">شاعران</button>
+    <button class="nav-btn" data-route="poems" type="button">همهٔ شعرها</button>
+    <button class="nav-btn" data-route="favorites" type="button">کلکسیون من</button>
+    <button class="nav-btn" data-route="add" type="button">افزودن شعر</button>
+  </nav>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_POEMS_KEY = "hamava_poems_v1";
+      const STORAGE_SETTINGS_KEY = "hamava_settings_v1";
+      let storagePersistent = true;
+      const memoryFallback = {};
+      let toastTimer = null;
+
+      function safeReadStorage(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          storagePersistent = false;
+          return memoryFallback[key] || null;
+        }
+      }
+
+      function safeWriteStorage(key, value) {
+        try {
+          window.localStorage.setItem(key, value);
+        } catch (e) {
+          storagePersistent = false;
+          memoryFallback[key] = value;
+        }
+      }
+
+      function showToast(message) {
+        const el = document.getElementById("toast-banner");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove("hidden");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add("hidden");
+        }, 3200);
+      }
+
+      async function copyTextSafe(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (e) {}
+        }
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function shareOrCopy(title, text, url) {
+        if (navigator.share) {
+          try {
+            const payload = url ? { title, text, url } : { title, text };
+            await navigator.share(payload);
+            return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
+          }
+        }
+        const combined = url ? text + "\n" + url : text;
+        const ok = await copyTextSafe(combined);
+        if (ok) {
+          showToast("کپی شد و آمادهٔ ارسال در پیام‌رسان‌هاست.");
+        } else {
+          showToast("کپی خودکار انجام نشد؛ می‌توانید متن را به‌صورت دستی کپی کنید.");
+        }
+      }
+
+      // ---------- پردازش متن فارسی ----------
+      const PERSIAN_LETTERS = new Set([
+        "آ", "ا", "ب", "پ", "ت", "ث", "ج", "چ", "ح", "خ",
+        "د", "ذ", "ر", "ز", "ژ", "س", "ش", "ص", "ض", "ط",
+        "ظ", "ع", "غ", "ف", "ق", "ک", "گ", "ل", "م", "ن",
+        "و", "ه", "ی"
+      ]);
+
+      const ALPHABET_LIST = Array.from(PERSIAN_LETTERS);
+      const DIACRITICS_RE = /[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+      const CONTROLS_RE = /[\u200B-\u200F\u202A-\u202E\uFEFF]/g;
+      const PUNCT_RE = /[.,،؛؟!«»()\[\]{}:"'…ـ٫٬/\\|—–-]/g;
+
+      function normalizeChar(ch, unifyAlef) {
+        switch (ch) {
+          case "ي": case "ى": case "ئ": case "ێ": case "ې": case "ی": return "ی";
+          case "ك": case "ڪ": case "ک": return "ک";
+          case "ة": case "ۀ": case "ھ": case "ه": return "ه";
+          case "ؤ": case "و": return "و";
+          case "أ": case "إ": case "ٱ": return "ا";
+          case "آ": return unifyAlef ? "ا" : "آ";
+          default: return ch;
+        }
+      }
+
+      function normalizeForComparison(text, unifyAlef = true) {
+        if (!text) return "";
+        const stripped = String(text)
+          .replace(DIACRITICS_RE, "")
+          .replace(CONTROLS_RE, " ")
+          .replace(PUNCT_RE, " ");
+        let out = "";
+        for (const ch of stripped) {
+          if (/\s/.test(ch)) {
+            out += " ";
+          } else {
+            const mapped = normalizeChar(ch, unifyAlef);
+            if (PERSIAN_LETTERS.has(mapped) || /[0-9۰-۹]/.test(mapped)) {
+              out += mapped;
+            }
+          }
+        }
+        return out.replace(/\s+/g, " ").trim();
+      }
+
+      function extractFirstLetter(text, unifyAlef) {
+        const cleaned = String(text || "").replace(DIACRITICS_RE, "");
+        for (const ch of cleaned) {
+          const mapped = normalizeChar(ch, unifyAlef);
+          if (PERSIAN_LETTERS.has(mapped)) return mapped;
+        }
+        return null;
+      }
+
+      function extractLastLetter(text, unifyAlef) {
+        const cleaned = String(text || "").replace(DIACRITICS_RE, "");
+        for (let i = cleaned.length - 1; i >= 0; i--) {
+          const mapped = normalizeChar(cleaned[i], unifyAlef);
+          if (PERSIAN_LETTERS.has(mapped)) return mapped;
+        }
+        return null;
+      }
+
+      function lettersMatch(candidateFirst, requiredLetter, unifyAlef) {
+        if (!candidateFirst || !requiredLetter) return false;
+        return normalizeChar(candidateFirst, unifyAlef) === normalizeChar(requiredLetter, unifyAlef);
+      }
+
+      // ---------- داده‌های معتبر شاعران و ابیات اولیه ----------
+      const POETS = [
+        {
+          id: "hafez",
+          name: "حافظ شیرازی",
+          title: "لسان‌الغیب، خواجه شمس‌الدین محمد شیرازی",
+          era: "سدهٔ هشتم هجری قمری",
+          life: "پیرامون ۷۲۶ تا ۷۹۲ هـ.ق در شیراز",
+          bio: "خواجه شمس‌الدین محمد شیرازی متخلص به حافظ از برجسته‌ترین غزل‌سرایان ادبیات فارسی است. دیوان او شامل غزلیات، چند قصیده، مثنوی، قطعات و رباعیات است و آرامگاهش در حافظیهٔ شیراز قرار دارد.",
+          bioSource: "پایگاه گنجور — مقدمهٔ دیوان حافظ (تصحیح قزوینی و غنی)"
+        },
+        {
+          id: "saadi",
+          name: "سعدی شیرازی",
+          title: "شیخ اجل، استاد سخن مصلح‌الدین سعدی",
+          era: "سدهٔ هفتم هجری قمری",
+          life: "پیرامون ۶۰۶ تا ۶۹۱ هـ.ق در شیراز",
+          bio: "مشرف‌الدین مصلح بن عبدالله شیرازی از بزرگ‌ترین شاعران و نویسندگان پارسی‌گوست. دو اثر جاودانهٔ «بوستان» و «گلستان» و غزلیات او از ارکان ادبیات فارسی به‌شمار می‌روند.",
+          bioSource: "پایگاه گنجور — بخش معرفی سعدی شیرازی"
+        },
+        {
+          id: "mowlana",
+          name: "مولانا جلال‌الدین بلخی",
+          title: "مولوی، جلال‌الدین محمد بلخی",
+          era: "سدهٔ هفتم هجری قمری",
+          life: "۶۰۴ هـ.ق در بلخ — ۶۷۲ هـ.ق در قونیه",
+          bio: "جلال‌الدین محمد بلخی مشهور به مولانا، شاعر و عارف بزرگ پارسی‌گو و سرایندهٔ «مثنوی معنوی» و «دیوان شمس» است.",
+          bioSource: "پایگاه گنجور — بخش معرفی مولانا جلال‌الدین بلخی"
+        },
+        {
+          id: "ferdowsi",
+          name: "حکیم ابوالقاسم فردوسی",
+          title: "حکیم توس، سرایندهٔ شاهنامه",
+          era: "سدهٔ چهارم هجری قمری",
+          life: "۳۲۹ هـ.ق — پیش از ۴۱۱ هـ.ق در توس",
+          bio: "حکیم ابوالقاسم فردوسی توسی سرایندهٔ حماسهٔ ملی ایرانیان، «شاهنامه»، است که نقشی بنیادی در پاسداشت زبان فارسی داشته است.",
+          bioSource: "پایگاه گنجور — بخش معرفی حکیم ابوالقاسم فردوسی"
+        },
+        {
+          id: "attar",
+          name: "عطار نیشابوری",
+          title: "شیخ فریدالدین عطار نیشابوری",
+          era: "سدهٔ ششم و آغاز هفتم هجری قمری",
+          life: "۵۴۰ تا ۶۱۸ هـ.ق در نیشابور",
+          bio: "فریدالدین محمد عطار نیشابوری شاعر و عارف بزرگ و سرایندهٔ آثاری چون «منطق‌الطیر»، «الهی‌نامه» و «تذکرةالأولیاء» است.",
+          bioSource: "پایگاه گنجور — بخش معرفی عطار نیشابوری"
+        },
+        {
+          id: "rudaki",
+          name: "رودکی سمرقندی",
+          title: "پدر شعر فارسی",
+          era: "سدهٔ سوم و چهارم هجری قمری (دورهٔ سامانی)",
+          life: "اواسط سدهٔ سوم تا ۳۲۹ هـ.ق",
+          bio: "ابوعبدالله جعفر بن محمد رودکی سمرقندی نخستین شاعر نامدار پارسی‌گوی در روزگار سامانیان است.",
+          bioSource: "پایگاه گنجور — بخش معرفی رودکی"
+        },
+        {
+          id: "khayyam",
+          name: "حکیم عمر خیام",
+          title: "حکیم نیشابور",
+          era: "سدهٔ پنجم و ششم هجری قمری",
+          life: "۴۳۹ تا ۵۲۶ هـ.ق در نیشابور",
+          bio: "حکیم عمر خیام نیشابوری فیلسوف، ریاضی‌دان و اخترشناس ایرانی است که مجموعهٔ رباعیات منسوب به او شهرت جهانی دارد.",
+          bioSource: "پایگاه گنجور — رباعیات خیام (تصحیح فروغی و غنی)"
+        },
+        {
+          id: "parvin",
+          name: "پروین اعتصامی",
+          title: "رخشندهٔ اع
+          
